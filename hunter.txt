@@ -1,0 +1,220 @@
+// Sample data for children profiles
+const childrenData = [
+    {
+        id: 1,
+        name: "Child A",
+        age: 7,
+        gender: "Female",
+        needs: ["Educational Support"],
+        interests: ["Reading", "Art", "Music"],
+        description: "A bright and creative child who loves learning and expressing herself through art."
+    },
+    {
+        id: 2,
+        name: "Child B",
+        age: 10,
+        gender: "Male",
+        needs: ["Emotional Support"],
+        interests: ["Sports", "Science", "Animals"],
+        description: "An energetic and curious child with a passion for understanding how things work."
+    },
+    {
+        id: 3,
+        name: "Child C",
+        age: 5,
+        gender: "Female",
+        needs: ["Medical Support"],
+        interests: ["Dancing", "Stories", "Nature"],
+        description: "A joyful child who finds happiness in movement and the beauty of the natural world."
+    },
+    {
+        id: 4,
+        name: "Child D",
+        age: 13,
+        gender: "Male",
+        needs: ["Educational Support", "Emotional Support"],
+        interests: ["Technology", "Gaming", "Mathematics"],
+        description: "A tech-savvy teenager with strong analytical skills and a love for problem-solving."
+    },
+    {
+        id: 5,
+        name: "Child E",
+        age: 8,
+        gender: "Female",
+        needs: [],
+        interests: ["Swimming", "Cooking", "Friends"],
+        description: "An outgoing and social child who loves bringing people together."
+    },
+    {
+        id: 6,
+        name: "Child F",
+        age: 12,
+        gender: "Male",
+        needs: ["Medical Support", "Emotional Support"],
+        interests: ["Music", "Writing", "History"],
+        description: "A thoughtful and creative soul with a deep appreciation for stories and culture."
+    }
+];
+
+// Generate child profiles
+function generateChildProfiles() {
+    const container = document.getElementById('childrenProfiles');
+    container.innerHTML = '';
+
+    childrenData.forEach(child => {
+        const card = document.createElement('div');
+        card.className = 'profile-card';
+        card.onclick = () => showChildDetails(child);
+
+        const bgColors = ['#667eea', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#30cfd0'];
+        const randomColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+
+        card.innerHTML = `
+            <div class="profile-image" style="background: linear-gradient(135deg, ${randomColor}, ${randomColor}dd)">
+                👤
+            </div>
+            <div class="profile-content">
+                <div class="profile-name">${child.name}</div>
+                <div class="profile-info">
+                    <div class="profile-info-item">
+                        <span>👤</span>
+                        <span>${child.age} years old, ${child.gender}</span>
+                    </div>
+                    <div class="profile-info-item">
+                        <span>💚</span>
+                        <span>${child.interests.slice(0, 2).join(', ')}</span>
+                    </div>
+                </div>
+                ${child.needs.length > 0 ? `
+                    <div class="profile-tags">
+                        ${child.needs.map(need => `<span class="tag">${need}</span>`).join('')}
+                    </div>
+                ` : '<div style="height: 24px;"></div>'}
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+// Show child details in modal
+function showChildDetails(child) {
+    document.getElementById('modalChildName').textContent = child.name;
+    document.getElementById('modalBody').innerHTML = `
+        <div style="line-height: 1.8;">
+            <p><strong>Age:</strong> ${child.age} years old</p>
+            <p><strong>Gender:</strong> ${child.gender}</p>
+            <p><strong>Interests:</strong> ${child.interests.join(', ')}</p>
+            <p><strong>Special Needs:</strong> ${child.needs.length > 0 ? child.needs.join(', ') : 'None'}</p>
+            <p><strong>About:</strong> ${child.description}</p>
+            
+            <div class="alert alert-info" style="margin-top: 20px;">
+                <span>ℹ️</span>
+                <div>
+                    To learn more about this child and begin the matching process, please complete your family application and verification.
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="showSection('family'); closeModal();">
+                Start Application Process
+            </button>
+        </div>
+    `;
+    document.getElementById('profileModal').classList.add('show');
+}
+
+// Close modal
+function closeModal() {
+    document.getElementById('profileModal').classList.remove('show');
+}
+
+// Show section
+function showSection(sectionId) {
+    // Hide all sections
+    document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    // Remove active class from all tabs
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    // Show selected section
+    document.getElementById(sectionId).classList.add('active');
+
+    // Highlight active tab
+    event.target.classList.add('active');
+}
+
+// Submit family application
+function submitFamilyApplication(event) {
+    event.preventDefault();
+
+    // Collect form data
+    const formData = {
+        primaryName: document.getElementById('primaryName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        country: document.getElementById('country').value,
+        housingType: document.getElementById('housingType').value,
+        bedrooms: document.getElementById('bedrooms').value,
+        occupation: document.getElementById('occupation').value,
+        income: document.getElementById('income').value,
+        ageMin: document.getElementById('ageMin').value,
+        ageMax: document.getElementById('ageMax').value,
+        motivation: document.getElementById('motivation').value,
+        consent: document.getElementById('consent').checked
+    };
+
+    // In a real application, this would send data to a server
+    console.log('Application submitted:', formData);
+
+    // Show success modal
+    document.getElementById('modalChildName').textContent = 'Application Submitted Successfully';
+    document.getElementById('modalBody').innerHTML = `
+        <div class="alert alert-success">
+            <span>✓</span>
+            <div>
+                <strong>Your application has been received!</strong><br>
+                Our team will begin the verification process within 48 hours.
+            </div>
+        </div>
+        
+        <h4 style="margin: 25px 0 15px;">Next Steps:</h4>
+        <ol style="padding-left: 20px; color: var(--text-light); line-height: 2;">
+            <li>Background check initiation (3-5 business days)</li>
+            <li>Reference contact verification (1 week)</li>
+            <li>Home inspection scheduling (2-3 weeks)</li>
+            <li>Psychological assessment appointment (scheduled after initial checks)</li>
+            <li>Application review and decision (4-6 weeks total)</li>
+        </ol>
+        
+        <div class="alert alert-info" style="margin-top: 20px;">
+            <span>📧</span>
+            <div>
+                You will receive updates via email at <strong>${formData.email}</strong>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="closeModal();">
+            Close
+        </button>
+    `;
+    document.getElementById('profileModal').classList.add('show');
+
+    // Reset form
+    document.getElementById('familyForm').reset();
+}
+
+// Initialize profiles on page load
+window.addEventListener('DOMContentLoaded', generateChildProfiles);
+
+// Close modal when clicking outside
+document.getElementById('profileModal').addEventListener('click', function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
